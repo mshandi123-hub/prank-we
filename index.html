@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>System Scan</title>
+<style>
+body {
+  background: black;
+  color: #00ff00;
+  font-family: monospace;
+  text-align: center;
+  padding-top: 100px;
+}
+#text {
+  font-size: 20px;
+}
+</style>
+</head>
+<body>
+
+<div id="text">Initializing system...</div>
+
+<script>
+let steps = [
+  "Scanning wajah...",
+  "Scanning wajah anda cakep...",
+  "Mengakses data dompet...",
+  "Scanning..."
+];
+
+let i = 0;
+
+function scan() {
+  if (i < steps.length) {
+    document.getElementById("text").innerHTML = steps[i];
+    i++;
+    setTimeout(scan, 1500);
+  } else {
+    document.getElementById("text").innerHTML =
+      "✔ HASIL:<br><br>😎 WAJAH ANDA CAKEP<br>💸 MAAF ISI DOMPET KOSONG 😂";
+  }
+}
+
+setTimeout(scan, 1000);
+</script>
+
+</body>
+</html>
